@@ -1,6 +1,6 @@
 # Table guide
 
-Source of truth: `reference/Volumes_Table_Prototype.html`. This guide says where things are; the code decides how they look and behave.
+Source of truth: `Volumes_Table_Prototype.html` (in this folder). This guide says where things are; the code decides how they look and behave.
 
 ## Layout of the file
 | Block | Holds | Edit for a new table? |

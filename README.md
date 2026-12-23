@@ -1,3 +1,7 @@
 # NEXT DS Components
 
-Reference components for building prototypes. Tables: see [TABLE_GUIDE.md](TABLE_GUIDE.md).
+Reference components for building prototypes.
+
+| Component | Latest | Folder |
+|---|---|---|
+| Table | v1 | [Table](Table/README.md) |
