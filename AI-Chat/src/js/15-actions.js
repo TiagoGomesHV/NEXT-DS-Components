@@ -60,7 +60,7 @@ function seed(n=8){const Q=[['Which pools are close to full?',C.generic('Which p
 const ACT={
  noop:()=>{},
  board:()=>document.body.classList.toggle('boardOpen'),
- layout:b=>{S.layout=b.dataset.v;S.big=false;if(S.layout!=='full'&&S.layout!=='launcher')S.histOpen=false;if(S.layout==='full')S.histOpen=F().hist;renderAll()},
+ layout:b=>{S.layout=b.dataset.v;S.big=false;if(S.layout!=='full'&&S.layout!=='launcher')S.histOpen=false;if(S.layout==='full')S.histOpen=false;renderAll()},
  speed:b=>{S.speed=b.dataset.v;$$('#segSpeed button').forEach(x=>x.setAttribute('aria-pressed',x===b))},
  theme:b=>{document.body.dataset.theme=b.dataset.v;$$('#segTheme button').forEach(x=>x.setAttribute('aria-pressed',x===b))},
  reset:()=>{S.offline=false;S.bg=false;S.hist='normal';S.listening=false;S.srcs=['VSP 360 inventory'];$('#ta').value='';setPart(S.part)},

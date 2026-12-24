@@ -19,7 +19,7 @@ S.fw=null;S.sideW=lsGet('iqchat-sideW')||440;S.floatReturn=false;
 const HISTW=280;
 function histMode(){const st=$('#stage');if(S.layout==='full'||S.layout==='launcher'||!(S.histOpen&&F().hist))return '';if(S.layout==='mobile')return 'over';
  const s=st.getBoundingClientRect();
- if(S.layout==='side'){if(innerWidth<=900)return 'over';return Math.min((S.sideW||440)+HISTW,s.width*.5)-HISTW>=360?'dock':'over'}
+ if(S.layout==='side'){if(innerWidth<=900)return 'over';return Math.min((S.sideW||440)+HISTW,s.width*.4)-HISTW>=360?'dock':'over'}
  if(S.layout==='float'){if(S.big)return s.width-48>=760+HISTW?'dock':'over';const x=S.fw?S.fw.x:s.width-24-400;return x-HISTW>=8?'dock':'over'}
  return 'over'}
 function histDock(){const st=$('#stage'),m=histMode();st.classList.toggle('hdock',m==='dock');st.classList.toggle('hover',m==='over');
@@ -53,8 +53,8 @@ function applyWin(){const w=$('#chatwrap'),st=$('#stage');st.style.setProperty('
    const h=e.target.closest('[data-rz]');
    if(h){const d=h.dataset.rz,f0=cur();return track(e,(dx,dy)=>{const f={...f0};if(d.includes('e'))f.w=f0.w+dx;if(d.includes('s'))f.h=f0.h+dy;if(d.includes('w')){f.w=f0.w-dx;f.x=f0.x+dx}if(d.includes('n')){f.h=f0.h-dy;f.y=f0.y+dy}S.fw=clamp(f);applyWin()})}
    if(e.target.closest('.chead')&&!e.target.closest('button,a,input,select')){const f0=cur();return track(e,(dx,dy)=>{S.fw=clamp({...f0,x:f0.x+dx,y:f0.y+dy});applyWin()})}}
-  if(S.layout==='side'&&e.target.closest('.rzside')){const w0=w.getBoundingClientRect().width;return track(e,dx=>{const s=stageR();S.sideW=Math.round(Math.max(360,Math.min(w0-dx,s.width*.5)));lsSet('iqchat-sideW',S.sideW);applyWin()})}});
- side.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const s=stageR();S.sideW=Math.max(360,Math.min(S.sideW+(e.key==='ArrowLeft'?24:-24),s.width*.5));lsSet('iqchat-sideW',S.sideW);applyWin()}});
+  if(S.layout==='side'&&e.target.closest('.rzside')){const w0=w.getBoundingClientRect().width;return track(e,dx=>{const s=stageR();S.sideW=Math.round(Math.max(360,Math.min(w0-dx,s.width*.4)));lsSet('iqchat-sideW',S.sideW);applyWin()})}});
+ side.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const s=stageR();S.sideW=Math.max(360,Math.min(S.sideW+(e.key==='ArrowLeft'?24:-24),s.width*.4));lsSet('iqchat-sideW',S.sideW);applyWin()}});
 })();
 const _renderAllWin=renderAll;
 renderAll=function(){{const hb=$('#hdrChat');if(hb){const on=S.layout!=='launcher';hb.setAttribute('aria-pressed',on);hb.setAttribute('aria-label',on?'Close AI Chat':'Open AI Chat')}}if(S.layout!=='full')S.floatReturn=S.layout==='float'?false:S.floatReturn;const r=_renderAllWin();applyWin();

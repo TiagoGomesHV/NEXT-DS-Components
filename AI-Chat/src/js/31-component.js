@@ -5,7 +5,7 @@
 (()=>{
  const LS='iqchat-feat3',TAB='iqchat-tab2';
  /* what changes from one chat to another, as checkboxes [id, label, description, on by default, note shown while off].
-    Ids from src/kit.js go through iqKit; caps, prompts and disclaimer are body classes (src/component.css).
+    Ids from src/kit.js go through iqKit; caps and prompts are body classes (src/component.css).
     Everything else is part of every chat */
  const GROUPS=[
   ['Agent and model',[
@@ -16,8 +16,7 @@
    ['prompts','Suggested prompts','Prompts to start with, about what the user is viewing.',1]]],
   ['Prompt box',[
    ['connectors','Data sources','Pick which data sources the AI may use, from the + menu.',0],
-   ['context','Context bar','The object the chat is about, as a chip under the prompt box.',0],
-   ['disclaimer','Disclaimer','\u201cAI may be inaccurate\u201d under the prompt box.',1,'This disclaimer can be added in the user preferences panel as a generic disclaimer.']]],
+   ['context','Context bar','The object the chat is about, as a chip under the prompt box.',0]]],
   ['Transparency',[
    ['trace','Trace panel','For each answer: agent, model, sources, steps, tools, time and tokens.',0]]]];
  const FLIST=GROUPS.flatMap(g=>g[1]);

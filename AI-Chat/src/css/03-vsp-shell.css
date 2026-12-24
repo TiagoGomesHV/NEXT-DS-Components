@@ -307,8 +307,8 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none!importa
 .rz-nw{left:-4px;top:-4px;cursor:nwse-resize}.rz-se{right:-4px;bottom:-4px;cursor:nwse-resize}
 .rz-ne{right:-4px;top:-4px;cursor:nesw-resize}.rz-sw{left:-4px;bottom:-4px;cursor:nesw-resize}
 /* side panel: drag its left edge to change the width */
-.stage[data-layout=side] .chatwrap{width:min(var(--sideW,440px),50%)}
-.stage[data-layout=side] .product{right:min(var(--sideW,440px),50%)}
+.stage[data-layout=side] .chatwrap{width:min(var(--sideW,440px),40%)}
+.stage[data-layout=side] .product{right:min(var(--sideW,440px),40%)}
 .rzside{position:absolute;left:-3px;top:0;bottom:0;width:7px;z-index:9;cursor:ew-resize;display:none}
 .stage[data-layout=side] .rzside{display:block}
 .rzside::after{content:"";position:absolute;left:2px;top:50%;width:3px;height:40px;margin-top:-20px;border-radius:3px;background:var(--atmo4);opacity:0;transition:opacity .15s}
@@ -511,7 +511,7 @@ body[data-theme="wicked"]{--cat2-60:#CE6F1D;--cat3-60:#5F903C;--cat6-60:#A98F0F;
 
 /* chat history outside the full page: docked beside the chat (container widens by 280px) or covering it on mobile / when space is short */
 .stage.hdock .hist{position:static;box-shadow:none;width:280px;flex:none}
-.stage[data-layout=side].hdock .chatwrap{width:min(calc(var(--sideW,440px) + 280px),50%)}
+.stage[data-layout=side].hdock .chatwrap{width:min(calc(var(--sideW,440px) + 280px),40%)}
 .stage[data-layout=float].hdock .chatwrap{width:680px}
 .stage[data-layout=float].big.hdock .chatwrap{width:min(1040px,calc(100% - 48px))}
 .stage.hover .hist{position:absolute;inset:0;width:100%;z-index:7;box-shadow:none;border-right:0}

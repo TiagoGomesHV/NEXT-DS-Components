@@ -22,7 +22,7 @@ Iterate in `src/`, never in a `v<N>/` folder. `src/` builds to `dist/index.html`
 | `css/03-vsp-shell.css` | VSP 360 frame, header, nav, chat polish, composer chips |
 | `css/04-controls.css` | Top bar, Controls tabs, entry point, placeholders |
 | `css/05-kit.css` | Hides parts of features that are off (`body.no-<id>`) |
-| `css/06-component.css` | Component checkboxes, welcome and disclaimer toggles, 32 px chat sides, Layout widths, nav open/collapsed |
+| `css/06-component.css` | Component checkboxes, welcome and disclaimer toggles, 32 px chat sides, Breakpoints (follow the frame width), nav open/collapsed, darker workspace when Controls are hidden |
 | `js/10-icons.js` | `IC` icon paths (Phosphor Light). Don't read; grep a name |
 | `js/11-setup.js` | `S` state, `AGENTS`, `MODELS`, `F()` features, helpers (`esc`, `ic`, `toast`, `lsGet`, `lsSet`) |
 | `js/12-content.js` | `C` answer library, `A()` and `U()` message factories, `REASON` |
@@ -36,7 +36,7 @@ Iterate in `src/`, never in a `v<N>/` folder. `src/` builds to `dist/index.html`
 | `js/23-init.js` | Start-up |
 | `js/30-kit.js` | `iqKit`: feature list, prompt routing per feature |
 | `js/31-component.js` | Component checkboxes (`GROUPS`), Examples list (`EX`), reasoning on or off |
-| `js/32-breakpoints.js` | Layout widths 1440+, 1024, 810 and the nav open or collapsed |
+| `js/32-breakpoints.js` | Breakpoints 1440+, 1024, 810; size follows the real frame width (wide, mid, narrow); narrow history over the chat |
 
 Later files override earlier ones by reassigning functions (`const _x=fn; fn=function(){...}`), so the last definition of a function wins: grep all files for its name before changing it.
 

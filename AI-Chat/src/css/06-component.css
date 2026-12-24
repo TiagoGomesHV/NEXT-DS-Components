@@ -46,6 +46,10 @@ body.navOpen .rail.vnav{width:240px;align-items:stretch;padding:8px 12px}
 body.navOpen .vnav .nvi{width:auto;display:flex;align-items:center;gap:12px;padding:0 12px;justify-content:flex-start}
 body.navOpen .vnav .nvi .nl{display:inline;font-size:14px;line-height:20px;white-space:nowrap}
 body.navOpen .vnav .nvi[data-v="Expand navigation"] svg{transform:scaleX(-1)}
-/* at 810 the chat is full page only, so there is no container switch */
-body[data-bp="810"] #chead .cswitch{display:none}
+/* narrow: the chat is full page only, so there is no container switch */
+body[data-size=narrow] #chead .cswitch{display:none}
+body[data-size=narrow] .vnav .nvi[data-v="Expand navigation"]{display:none}
 
+/* Controls hidden: a darker workspace around the frame, so its edges show at 1024 and 810 */
+body:not(.ctlOn) .work{background:var(--atmo4)}
+body[data-theme=wicked]:not(.ctlOn) .work{background:var(--atmo0)}

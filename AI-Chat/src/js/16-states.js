@@ -1,6 +1,6 @@
 /* ---------- scenarios ---------- */
 const go=fn=>async()=>{await fn()};
-const ensureLayout=l=>{if(S.layout!==l){S.layout=l;if(l!=='full')S.histOpen=false;else S.histOpen=true}};
+const ensureLayout=l=>{if(S.layout!==l){S.layout=l;S.histOpen=false}};
 const lnkUrl=v=>{v=v.trim();if(!v||/\s/.test(v))return null;if(!/^https?:\/\//i.test(v)){if(/^[a-z][a-z0-9+.-]*:/i.test(v)&&!/^[^:\/]+:\d/.test(v))return null;v='https://'+v}try{const u=new URL(v);const h=u.hostname;if(!/^https?:$/.test(u.protocol))return null;if(h!=='localhost'&&!/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(h)&&!/^\d{1,3}(\.\d{1,3}){3}$/.test(h))return null;return u.href}catch(e){return null}};
 const lnkCheck=show=>{const i=$('#lnk');if(!i)return;const v=i.value.trim(),ok=!!lnkUrl(v);$('#lnkBtn').disabled=!ok;$('#lnkOk').classList.toggle('hidden',!ok);const bad=show&&v&&!ok;$('#lnkF').style.borderColor=bad?'var(--semantic-negative)':'';i.setAttribute('aria-invalid',bad?'true':'false');if(ok||!v)$('#lnkErr').innerHTML='';else if(show)$('#lnkErr').innerHTML=`<div class="ferr">${ic('warning-circle')} That doesn't look like a web address. Try something like docs.example.com/page</div>`};
 const midT=(n,max=24)=>{if(n.length<=max)return n;const d=n.lastIndexOf('.'),ext=d>0&&n.length-d<=6?n.slice(d):'';const tail=Math.min(6,n.length-ext.length);return n.slice(0,max-ext.length-tail-1)+'…'+n.slice(n.length-ext.length-tail)};
