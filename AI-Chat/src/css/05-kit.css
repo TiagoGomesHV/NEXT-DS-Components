@@ -1,0 +1,6 @@
+/* ---------- AI chat kit: hide what a project did not pick (see src/kit.js) ---------- */
+body.no-model #mchip,
+body.no-attachments #plusBtn,
+body.no-expand #chead .pxbtn,
+body.no-context .ctxbar,
+body.no-mentions #slash{display:none!important}

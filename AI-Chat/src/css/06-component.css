@@ -1,0 +1,51 @@
+/* ---------- AI Chat Component: Component and Examples tabs (see src/component.js) ---------- */
+.cfeat-top{display:flex;align-items:center;gap:8px;padding:8px 8px 4px}
+.cfeat-top .sp{flex:1}
+.cfeat-top .cap{white-space:nowrap;font-size:12px;color:var(--content-placeholder)}
+.cfeat-top .cap b{color:var(--content-primary);font-weight:600}
+#board .items .pswitch{padding:8px 8px 8px 16px}
+.it.ex .extype{font-size:12px;line-height:18px;color:var(--content-placeholder)}
+#hint p.cap{font-size:12px;color:var(--content-placeholder);margin-top:4px}
+/* Component tab: groups of checkboxes */
+.cgrp{display:flex;flex-direction:column;gap:12px;padding:16px 8px 8px}
+.cgrp h3{margin:0;font-size:16px;line-height:24px;font-weight:600}
+.cbox{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.cbox input{flex:none;width:16px;height:16px;margin:4px 0 0;accent-color:var(--content-primary);cursor:pointer}
+.cbox>span{display:flex;flex-direction:column;gap:2px}
+.cbox .l{font-size:14px;line-height:24px}
+.cbox .cap{font-size:12px;line-height:18px;color:var(--content-placeholder)}
+.cbox .cnote{display:flex;gap:4px;margin-top:4px;color:var(--content-primary)}
+.cbox .cnote .ic{flex:none;width:14px;height:14px;margin-top:2px}
+/* no description panel under the list */
+#hint,#hres{display:none!important}
+/* welcome screen and disclaimer switches */
+body.no-caps .welcome .capgrid,
+body.no-prompts .welcome .prompts,
+body.no-prompts .welcome>.cap,
+body.no-disclaimer .conv .disc{display:none!important}
+/* 32px between the chat flow and the panel edges (16px on a phone) */
+.col,.stage:not([data-layout=full]) .col{padding-left:32px;padding-right:32px}
+.cwrap{padding-left:32px}
+.cwrap{padding-right:calc(32px + var(--sbw,0px))}
+.stage[data-layout=mobile] .col{padding-left:16px;padding-right:16px}
+.stage[data-layout=mobile] .cwrap{padding-left:16px;padding-right:calc(16px + var(--sbw,0px))}
+/* top bar: the deliverable's name, in informative blue */
+.poc{background:var(--semantic-informative20)}
+/* Layout widths (top bar) */
+.poc>.pocbp{flex:none;display:flex;align-items:center;gap:8px;margin-right:8px;font-size:13px}
+.pocbp .seg button{height:28px;padding:0 10px;font-weight:400;color:var(--content-primary)}
+.pocbp .seg button[aria-pressed=true]{font-weight:600;color:var(--page-background)}
+@media (max-width:900px){.poc>.pocbp{display:none}}
+/* the product frame at a fixed width, centred in the workspace */
+body[data-bp="1024"] .sim,body[data-bp="810"] .sim{justify-content:center}
+body[data-bp="1024"] .simframe{flex:0 1 1024px}
+body[data-bp="810"] .simframe{flex:0 1 810px}
+/* navigation: open with labels, or icons only */
+.vnav .nvi .nl{display:none}
+body.navOpen .rail.vnav{width:240px;align-items:stretch;padding:8px 12px}
+body.navOpen .vnav .nvi{width:auto;display:flex;align-items:center;gap:12px;padding:0 12px;justify-content:flex-start}
+body.navOpen .vnav .nvi .nl{display:inline;font-size:14px;line-height:20px;white-space:nowrap}
+body.navOpen .vnav .nvi[data-v="Expand navigation"] svg{transform:scaleX(-1)}
+/* at 810 the chat is full page only, so there is no container switch */
+body[data-bp="810"] #chead .cswitch{display:none}
+

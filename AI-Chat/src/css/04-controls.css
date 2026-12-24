@@ -1,0 +1,61 @@
+/* ---------- prototype bar and Controls panel (9 Dec) ---------- */
+.poc{background:var(--cat11-20);color:var(--content-primary);align-items:center;padding:0 4px 0 16px;height:40px;min-height:40px}
+.poc>.ic{color:var(--semantic-negative)}
+.poc>span{flex:1;min-width:0}
+.pocbtn{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:600;color:var(--content-primary);flex:none;white-space:nowrap}
+.pocbtn:hover{background:color-mix(in srgb,var(--content-primary) 8%,transparent)}
+.pocbtn .ic{color:var(--content-primary);width:20px;height:20px}
+.board{order:2}
+.sim{padding:12px 4px 12px 12px}
+body:not(.ctlOn) .board{display:none}
+body:not(.ctlOn) .sim{padding:0}
+body:not(.ctlOn) .simframe{border:0;border-radius:0;box-shadow:none}
+#modeSeg,.board-h .frow,#legend,#settings,.boardbtn{display:none!important}
+.board-h{padding-top:12px}
+/* chat component groups as tabs */
+#parts{display:flex;grid-template-columns:none;gap:4px;padding:0;border:0;border-radius:0;background:none;border-bottom:1px solid color-mix(in srgb,var(--cat1-140) 30%,transparent)}
+#parts button{height:44px;border-radius:0;padding:0 4px;margin:0 12px -1px 0;font-size:14px;font-weight:400;color:var(--content-primary);background:none;border-bottom:2px solid transparent}
+#parts button:hover{border-bottom-color:var(--border-hover-selected)}
+#parts button[aria-selected=true]{font-weight:600;color:var(--content-primary);background:none;border-bottom-color:var(--content-primary)}
+@media (max-width:900px){
+ .board{left:auto;right:0;top:var(--pocH,40px);transform:translateX(100%);max-width:100%}
+ body:not(.ctlOn) .board{display:flex}
+ body.ctlOn .board{transform:none}
+}
+@media (max-width:600px){.poc{height:auto;padding-top:4px;padding-bottom:4px}.poc>span>span,.poc>span{font-size:12px}.pocbtn span{display:none}.pocbtn{padding:0 8px}}
+
+/* entry point: header button by default; the floating button replaces it */
+body:not(.entryFab) .aifab{display:none!important}
+body.entryFab #hdrChat{display:none}
+
+/* switches (Component tab) */
+.pswitch{display:flex;align-items:flex-start;gap:16px;width:100%;padding:8px;border-radius:8px;text-align:left}
+.pswitch:hover{background:var(--container-hover-background)}
+.pswitch>span:first-child{flex:1;display:flex;flex-direction:column;gap:2px}
+.pswitch b{font-size:14px;font-weight:600}
+.pswitch .cap{font-size:12px;line-height:18px;color:var(--content-placeholder)}
+.pswitch .sw{flex:none;margin-top:2px;width:32px;height:18px;border-radius:18px;background:var(--atmo4);position:relative;transition:background .15s}
+.pswitch .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--page-background);transition:left .15s}
+.pswitch[aria-checked=true] .sw{background:var(--cat1-140)}
+.pswitch[aria-checked=true] .sw::after{left:16px}
+/* the product area is grey placeholders: one bar, three blocks, two blocks, sized to the page with no scroll */
+.product{overflow:hidden}
+.wiref{display:grid;height:100%;grid-template-columns:repeat(6,1fr);grid-template-rows:72px 1fr 1fr;gap:16px}
+.wiref i{grid-column:span 2;border-radius:12px;background:color-mix(in srgb,var(--content-primary) 9%,transparent)}
+.wiref .w1{grid-column:span 6}
+.wiref .w2,.wiref .w3{grid-column:span 3}
+
+/* Controls: no component search */
+#bsearchF{display:none!important}
+
+/* Controls area: very light grey, no blue */
+/* prototype workspace tone: solid result of a 50/50 mix of atmo1 and atmo2 (Dawn #F8F8F8, Wicked #242424) */
+body{--proto-bg:#F8F8F8}body[data-theme=wicked]{--proto-bg:#242424}
+.work{background:var(--proto-bg)}
+#parts{border-bottom-color:var(--border-default)}
+@media (max-width:900px){.board{background:var(--proto-bg)}}
+
+/* Controls: 4px more room from the window edge and from the platform */
+.board{padding:0 4px}
+
+
